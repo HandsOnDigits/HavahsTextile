@@ -1,6 +1,7 @@
 package com.hod.textile.item;
 
 import com.hod.textile.HavahsTextile;
+import com.hod.textile.block.TextileBlocks;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -33,6 +34,7 @@ public final class TextileCreativeTabs {
                                 output.accept(TextileItems.SEWING_THREAD.get());
                                 output.accept(TextileItems.FABRIC.get());
                                 output.accept(TextileItems.NEEDLE.get());
+                                output.accept(TextileBlocks.TEXTILE_MACHINE_ITEM);
                             })
                             .build()
             );

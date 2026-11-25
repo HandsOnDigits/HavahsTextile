@@ -3,6 +3,7 @@ package com.hod.textile;
 import com.hod.textile.component.TextileDataComponents;
 import com.hod.textile.item.TextileItems;
 import com.hod.textile.item.TextileCreativeTabs;
+import com.hod.textile.block.TextileBlocks;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -16,5 +17,7 @@ public final class HavahsTextile {
         TextileDataComponents.REGISTRY.register(modEventBus);
         TextileItems.ITEMS.register(modEventBus);
         TextileCreativeTabs.CREATIVE_TABS.register(modEventBus);
+        TextileBlocks.BLOCKS.register(modEventBus);
+        TextileBlocks.ITEMS.register(modEventBus);
     }
 }
