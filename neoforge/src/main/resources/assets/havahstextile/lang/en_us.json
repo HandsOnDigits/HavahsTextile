@@ -3,5 +3,6 @@
   "item.havahstextile.spool": "Spool",
   "item.havahstextile.sewing_thread": "Sewing Thread",
   "item.havahstextile.fabric": "Fabric",
-  "item.havahstextile.needle": "Needle"
+  "item.havahstextile.needle": "Needle",
+  "itemGroup.havahstextile": "Havah's Textile"
 }
