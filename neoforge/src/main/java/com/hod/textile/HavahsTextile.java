@@ -1,0 +1,16 @@
+package com.hod.textile;
+
+import com.hod.textile.component.TextileDataComponents;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+
+@Mod(HavahsTextile.MOD_ID)
+public final class HavahsTextile {
+
+    public static final String MOD_ID = "havahstextile";
+
+    public HavahsTextile(IEventBus modEventBus) {
+        TextileDataComponents.REGISTRY.register(modEventBus);
+    }
+}
