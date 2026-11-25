@@ -1,6 +1,7 @@
 package com.hod.textile;
 
 import com.hod.textile.component.TextileDataComponents;
+import com.hod.textile.item.TextileItems;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -12,5 +13,6 @@ public final class HavahsTextile {
 
     public HavahsTextile(IEventBus modEventBus) {
         TextileDataComponents.REGISTRY.register(modEventBus);
+        TextileItems.ITEMS.register(modEventBus);
     }
 }
