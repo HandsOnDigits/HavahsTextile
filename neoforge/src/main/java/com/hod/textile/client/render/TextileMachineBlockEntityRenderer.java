@@ -63,7 +63,8 @@ public final class TextileMachineBlockEntityRenderer
                 modelInstance = BlockbenchModelInstance.create(
                     model,
                     new ModelTextureManager(minecraft.getTextureManager()),
-                    minecraft.getResourceManager()
+                    minecraft.getResourceManager(),
+                    false
                 );
             }
 
