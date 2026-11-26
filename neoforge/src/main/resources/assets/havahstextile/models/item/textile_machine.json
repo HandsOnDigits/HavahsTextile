@@ -1,3 +1,3 @@
 {
-  "parent": "havahstextile:block/textile_machine"
+  "parent": "minecraft:builtin/entity"
 }
