@@ -1,8 +1,10 @@
 package com.hod.textile.client.render;
 
+import com.hod.blockbench.common.geometry.ModelBounds;
 import com.hod.blockbench.common.render.BlockbenchModelInstance;
 import com.hod.blockbench.common.render.texture.ModelTextureManager;
 import com.hod.blockbench.loader.BlockbenchModelLoader;
+import com.hod.blockbench.model.ModelVector3;
 import com.hod.textile.HavahsTextile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.logging.LogUtils;
@@ -23,6 +25,8 @@ public final class TextileMachineItemRenderer
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
+    private static final float BLOCKBENCH_UNITS_PER_BLOCK = 16.0F;
+
     private static final ResourceLocation MODEL_LOCATION =
         ResourceLocation.fromNamespaceAndPath(
             HavahsTextile.MOD_ID,
@@ -30,6 +34,8 @@ public final class TextileMachineItemRenderer
         );
 
     private BlockbenchModelInstance modelInstance;
+
+    private ModelBounds modelBounds;
 
     public TextileMachineItemRenderer() {
         super(
@@ -56,16 +62,29 @@ public final class TextileMachineItemRenderer
             try (InputStream input = resource.open()) {
                 var model = BlockbenchModelLoader.load(input);
 
-                modelInstance = BlockbenchModelInstance.create(
-                    model,
-                    new ModelTextureManager(minecraft.getTextureManager()),
-                    minecraft.getResourceManager(),
-                    false
-                );
+                BlockbenchModelInstance instance =
+                    BlockbenchModelInstance.create(
+                        model,
+                        new ModelTextureManager(minecraft.getTextureManager()),
+                        minecraft.getResourceManager(),
+                        false
+                    );
+
+                ModelBounds bounds = instance
+                    .geometry()
+                    .bounds()
+                    .orElseThrow(() ->
+                        new IllegalStateException(
+                            "Textile Machine model contains no geometry."
+                        )
+                    );
+
+                modelBounds = bounds;
+                modelInstance = instance;
             }
 
             return modelInstance;
-        } catch (IOException exception) {
+        } catch (IOException | RuntimeException exception) {
             LOGGER.error(
                 "Failed to load Textile Machine item model",
                 exception
@@ -85,14 +104,25 @@ public final class TextileMachineItemRenderer
     ) {
         BlockbenchModelInstance model = getModel();
 
-        if (model == null) {
+        if (model == null || modelBounds == null) {
             return;
         }
 
+        ModelVector3 min = modelBounds.min();
+        ModelVector3 center = modelBounds.center();
+
         poseStack.pushPose();
 
-        model.render(poseStack, bufferSource, packedLight, packedOverlay);
+        try {
+            poseStack.translate(
+                -center.x() / BLOCKBENCH_UNITS_PER_BLOCK,
+                -min.y() / BLOCKBENCH_UNITS_PER_BLOCK,
+                -center.z() / BLOCKBENCH_UNITS_PER_BLOCK
+            );
 
-        poseStack.popPose();
+            model.render(poseStack, bufferSource, packedLight, packedOverlay);
+        } finally {
+            poseStack.popPose();
+        }
     }
 }
