@@ -6,36 +6,32 @@ import com.hod.blockbench.loader.BlockbenchModelLoader;
 import com.hod.textile.HavahsTextile;
 import com.hod.textile.block.TextileMachineBlock;
 import com.hod.textile.block.entity.TextileMachineBlockEntity;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.logging.LogUtils;
-
+import com.mojang.math.Axis;
+import java.io.IOException;
+import java.io.InputStream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.state.BlockState;
-
-import com.mojang.math.Axis;
 import net.minecraft.server.packs.resources.Resource;
-
+import net.minecraft.world.level.block.state.BlockState;
 import org.slf4j.Logger;
 
-import java.io.IOException;
-import java.io.InputStream;
-
 public final class TextileMachineBlockEntityRenderer
-        implements BlockEntityRenderer<TextileMachineBlockEntity> {
+    implements BlockEntityRenderer<TextileMachineBlockEntity>
+{
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
     private static final ResourceLocation MODEL_LOCATION =
-            ResourceLocation.fromNamespaceAndPath(
-                    HavahsTextile.MOD_ID,
-                    "bbmodels/textile_machine.bbmodel"
-            );
+        ResourceLocation.fromNamespaceAndPath(
+            HavahsTextile.MOD_ID,
+            "bbmodels/textile_machine.bbmodel"
+        );
 
     private static final float FLOOR_OFFSET = 1.37602F / 16.0F;
     private static final float DEPTH_OFFSET = 0.33362F / 16.0F;
@@ -43,9 +39,8 @@ public final class TextileMachineBlockEntityRenderer
     private static BlockbenchModelInstance modelInstance;
 
     public TextileMachineBlockEntityRenderer(
-            BlockEntityRendererProvider.Context context
-    ) {
-    }
+        BlockEntityRendererProvider.Context context
+    ) {}
 
     private static BlockbenchModelInstance getModel() {
         if (modelInstance != null) {
@@ -55,19 +50,20 @@ public final class TextileMachineBlockEntityRenderer
         Minecraft minecraft = Minecraft.getInstance();
 
         try {
-            Resource resource = minecraft.getResourceManager()
-                    .getResource(MODEL_LOCATION)
-                    .orElseThrow(() -> new IOException(
-                            "Missing model: " + MODEL_LOCATION
-                    ));
+            Resource resource = minecraft
+                .getResourceManager()
+                .getResource(MODEL_LOCATION)
+                .orElseThrow(() ->
+                    new IOException("Missing model: " + MODEL_LOCATION)
+                );
 
             try (InputStream input = resource.open()) {
                 var model = BlockbenchModelLoader.load(input);
 
                 modelInstance = BlockbenchModelInstance.create(
-                        model,
-                        new ModelTextureManager(minecraft.getTextureManager()),
-                        minecraft.getResourceManager()
+                    model,
+                    new ModelTextureManager(minecraft.getTextureManager()),
+                    minecraft.getResourceManager()
                 );
             }
 
@@ -80,12 +76,12 @@ public final class TextileMachineBlockEntityRenderer
 
     @Override
     public void render(
-            TextileMachineBlockEntity blockEntity,
-            float partialTick,
-            PoseStack poseStack,
-            MultiBufferSource bufferSource,
-            int packedLight,
-            int packedOverlay
+        TextileMachineBlockEntity blockEntity,
+        float partialTick,
+        PoseStack poseStack,
+        MultiBufferSource bufferSource,
+        int packedLight,
+        int packedOverlay
     ) {
         BlockbenchModelInstance model = getModel();
 
@@ -115,12 +111,7 @@ public final class TextileMachineBlockEntityRenderer
         // Align the model with the block floor and center.
         poseStack.translate(0.0, FLOOR_OFFSET, DEPTH_OFFSET);
 
-        model.render(
-                poseStack,
-                bufferSource,
-                packedLight,
-                packedOverlay
-        );
+        model.render(poseStack, bufferSource, packedLight, packedOverlay);
 
         poseStack.popPose();
     }
