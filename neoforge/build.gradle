@@ -67,17 +67,12 @@ neoForge {
 }
 
 dependencies {
-    // HavahsTextile's own common module.
+    // Havah's Textile common module.
     implementation project(':common')
     additionalRuntimeClasspath project(':common')
 
-    // BlockbenchModelLib: one combined Minecraft library JAR.
-    jarJar(implementation("com.hod:blockbench-model-lib-minecraft:0.1.0")) {
-        version {
-            strictly '[0.1.0,0.2.0)'
-            prefer '0.1.0'
-        }
-    }
+    // Standalone BlockbenchModelLib mod.
+    implementation("com.hod:blockbench-model-lib-neoforge:0.1.0")
 }
 
 var generateModMetadata = tasks.register(
