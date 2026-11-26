@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "havahstextile:block/textile_loom"
+    },
+    "facing=east": {
+      "model": "havahstextile:block/textile_loom",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "havahstextile:block/textile_loom",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "havahstextile:block/textile_loom",
+      "y": 270
+    }
+  }
+}

@@ -4,8 +4,8 @@ import com.hod.blockbench.common.render.BlockbenchModelInstance;
 import com.hod.blockbench.common.render.texture.ModelTextureManager;
 import com.hod.blockbench.loader.BlockbenchModelLoader;
 import com.hod.textile.HavahsTextile;
-import com.hod.textile.block.TextileMachineBlock;
-import com.hod.textile.block.entity.TextileMachineBlockEntity;
+import com.hod.textile.block.TextileLoomBlock;
+import com.hod.textile.block.entity.TextileLoomBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
@@ -21,8 +21,8 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.level.block.state.BlockState;
 import org.slf4j.Logger;
 
-public final class TextileMachineBlockEntityRenderer
-    implements BlockEntityRenderer<TextileMachineBlockEntity>
+public final class TextileLoomBlockEntityRenderer
+    implements BlockEntityRenderer<TextileLoomBlockEntity>
 {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -30,7 +30,7 @@ public final class TextileMachineBlockEntityRenderer
     private static final ResourceLocation MODEL_LOCATION =
         ResourceLocation.fromNamespaceAndPath(
             HavahsTextile.MOD_ID,
-            "bbmodels/textile_machine.bbmodel"
+            "bbmodels/textile_loom.bbmodel"
         );
 
     private static final float FLOOR_OFFSET = 1.37602F / 16.0F;
@@ -38,7 +38,7 @@ public final class TextileMachineBlockEntityRenderer
 
     private static BlockbenchModelInstance modelInstance;
 
-    public TextileMachineBlockEntityRenderer(
+    public TextileLoomBlockEntityRenderer(
         BlockEntityRendererProvider.Context context
     ) {}
 
@@ -70,14 +70,14 @@ public final class TextileMachineBlockEntityRenderer
 
             return modelInstance;
         } catch (IOException exception) {
-            LOGGER.error("Failed to load Textile Machine model", exception);
+            LOGGER.error("Failed to load Textile Loom model", exception);
             return null;
         }
     }
 
     @Override
     public void render(
-        TextileMachineBlockEntity blockEntity,
+        TextileLoomBlockEntity blockEntity,
         float partialTick,
         PoseStack poseStack,
         MultiBufferSource bufferSource,
@@ -91,7 +91,7 @@ public final class TextileMachineBlockEntityRenderer
         }
 
         BlockState state = blockEntity.getBlockState();
-        Direction facing = state.getValue(TextileMachineBlock.FACING);
+        Direction facing = state.getValue(TextileLoomBlock.FACING);
 
         float rotation = switch (facing) {
             case NORTH -> 0.0F;

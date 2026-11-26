@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 
-public final class TextileMachineItemRenderer
+public final class TextileLoomItemRenderer
     extends BlockEntityWithoutLevelRenderer
 {
 
@@ -30,14 +30,14 @@ public final class TextileMachineItemRenderer
     private static final ResourceLocation MODEL_LOCATION =
         ResourceLocation.fromNamespaceAndPath(
             HavahsTextile.MOD_ID,
-            "bbmodels/textile_machine.bbmodel"
+            "bbmodels/textile_loom.bbmodel"
         );
 
     private BlockbenchModelInstance modelInstance;
 
     private ModelBounds modelBounds;
 
-    public TextileMachineItemRenderer() {
+    public TextileLoomItemRenderer() {
         super(
             Minecraft.getInstance().getBlockEntityRenderDispatcher(),
             Minecraft.getInstance().getEntityModels()
@@ -75,7 +75,7 @@ public final class TextileMachineItemRenderer
                     .bounds()
                     .orElseThrow(() ->
                         new IllegalStateException(
-                            "Textile Machine model contains no geometry."
+                            "Textile Loom model contains no geometry."
                         )
                     );
 
@@ -85,10 +85,7 @@ public final class TextileMachineItemRenderer
 
             return modelInstance;
         } catch (IOException | RuntimeException exception) {
-            LOGGER.error(
-                "Failed to load Textile Machine item model",
-                exception
-            );
+            LOGGER.error("Failed to load Textile Loom item model", exception);
             return null;
         }
     }

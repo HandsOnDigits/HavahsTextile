@@ -3,8 +3,8 @@ package com.hod.textile.client;
 import com.hod.textile.HavahsTextile;
 import com.hod.textile.block.TextileBlockEntities;
 import com.hod.textile.block.TextileBlocks;
-import com.hod.textile.client.render.TextileMachineBlockEntityRenderer;
-import com.hod.textile.client.render.TextileMachineItemExtensions;
+import com.hod.textile.client.render.TextileLoomBlockEntityRenderer;
+import com.hod.textile.client.render.TextileLoomItemExtensions;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -25,8 +25,8 @@ public final class TextileClientRegistration {
         EntityRenderersEvent.RegisterRenderers event
     ) {
         event.registerBlockEntityRenderer(
-            TextileBlockEntities.TEXTILE_MACHINE.get(),
-            TextileMachineBlockEntityRenderer::new
+            TextileBlockEntities.TEXTILE_LOOM.get(),
+            TextileLoomBlockEntityRenderer::new
         );
     }
 
@@ -35,8 +35,8 @@ public final class TextileClientRegistration {
         RegisterClientExtensionsEvent event
     ) {
         event.registerItem(
-            new TextileMachineItemExtensions(),
-            TextileBlocks.TEXTILE_MACHINE_ITEM.get()
+            new TextileLoomItemExtensions(),
+            TextileBlocks.TEXTILE_LOOM_ITEM.get()
         );
     }
 }
