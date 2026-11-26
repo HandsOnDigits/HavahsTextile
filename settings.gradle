@@ -1,8 +1,8 @@
-
 pluginManagement {
     repositories {
         mavenLocal()
         gradlePluginPortal()
+
         maven {
             url = 'https://maven.neoforged.net/releases'
         }
@@ -17,3 +17,11 @@ rootProject.name = 'HavahsTextile'
 
 include 'common'
 include 'neoforge'
+
+includeBuild('../BlockbenchModelLib') {
+    dependencySubstitution {
+        substitute(module('com.hod:common')).using(project(':common'))
+        substitute(module('com.hod:core')).using(project(':core'))
+        substitute(module('com.hod:neoforge')).using(project(':neoforge'))
+    }
+}

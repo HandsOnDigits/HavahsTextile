@@ -1,10 +1,16 @@
 package com.hod.textile.block;
 
+import com.hod.textile.block.entity.TextileMachineBlockEntity;
+
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -13,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 import org.jetbrains.annotations.Nullable;
 
-public final class TextileMachineBlock extends Block {
+public final class TextileMachineBlock extends Block implements EntityBlock {
 
     public static final DirectionProperty FACING =
             BlockStateProperties.HORIZONTAL_FACING;
@@ -22,7 +28,7 @@ public final class TextileMachineBlock extends Block {
         super(properties);
 
         registerDefaultState(
-                stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH)
+                stateDefinition.any().setValue(FACING, Direction.NORTH)
         );
     }
 
@@ -43,6 +49,17 @@ public final class TextileMachineBlock extends Block {
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.INVISIBLE;
+    }
+
+    @Override
+    @Nullable
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TextileMachineBlockEntity(pos, state);
     }
 
     @Override
