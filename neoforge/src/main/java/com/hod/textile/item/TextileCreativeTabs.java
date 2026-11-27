@@ -31,6 +31,7 @@ public final class TextileCreativeTabs {
                 output.accept(TextileItems.FABRIC.get());
                 output.accept(TextileItems.NEEDLE.get());
                 output.accept(TextileBlocks.TEXTILE_LOOM_ITEM);
+                output.accept(TextileBlocks.SPINNING_WHEEL_ITEM);
             })
             .build()
     );

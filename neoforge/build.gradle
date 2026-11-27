@@ -66,12 +66,14 @@ neoForge {
     }
 }
 
+repositories {
+    mavenLocal()
+}
+
 dependencies {
-    // Havah's Textile common module.
     implementation project(':common')
     additionalRuntimeClasspath project(':common')
 
-    // Standalone BlockbenchModelLib mod.
     implementation("com.hod:blockbench-model-lib-neoforge:0.1.0")
 }
 

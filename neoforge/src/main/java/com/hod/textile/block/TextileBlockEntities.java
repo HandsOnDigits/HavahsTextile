@@ -1,6 +1,7 @@
 package com.hod.textile.block;
 
 import com.hod.textile.HavahsTextile;
+import com.hod.textile.block.entity.SpinningWheelBlockEntity;
 import com.hod.textile.block.entity.TextileLoomBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -22,6 +23,15 @@ public final class TextileBlockEntities {
         BlockEntityType.Builder.of(
             TextileLoomBlockEntity::new,
             TextileBlocks.TEXTILE_LOOM.get()
+        ).build(null)
+    );
+
+    public static final Supplier<
+        BlockEntityType<SpinningWheelBlockEntity>
+    > SPINNING_WHEEL = BLOCK_ENTITY_TYPES.register("spinning_wheel", () ->
+        BlockEntityType.Builder.of(
+            SpinningWheelBlockEntity::new,
+            TextileBlocks.SPINNING_WHEEL.get()
         ).build(null)
     );
 

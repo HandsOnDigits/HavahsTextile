@@ -22,6 +22,16 @@ public final class TextileBlocks {
             BlockBehaviour.Properties.of().strength(3.5F).noOcclusion()
         );
 
+    public static final DeferredBlock<SpinningWheelBlock> SPINNING_WHEEL =
+        BLOCKS.registerBlock(
+            "spinning_wheel",
+            SpinningWheelBlock::new,
+            BlockBehaviour.Properties.of().strength(2.5F).noOcclusion()
+        );
+
+    public static final DeferredItem<?> SPINNING_WHEEL_ITEM =
+        ITEMS.registerSimpleBlockItem(SPINNING_WHEEL);
+
     public static final DeferredItem<?> TEXTILE_LOOM_ITEM =
         ITEMS.registerSimpleBlockItem(TEXTILE_LOOM);
 
