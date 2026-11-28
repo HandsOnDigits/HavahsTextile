@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,18 +22,8 @@ public final class TextileLoomBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACING =
         BlockStateProperties.HORIZONTAL_FACING;
 
-    private static final SoundType TEXTILE_MACHINE_SOUNDS = new SoundType(
-        SoundType.STONE.getVolume(),
-        SoundType.STONE.getPitch(),
-        SoundEvents.ARMOR_STAND_BREAK,
-        SoundType.STONE.getStepSound(),
-        SoundEvents.ARMOR_STAND_PLACE,
-        SoundType.STONE.getHitSound(),
-        SoundType.STONE.getFallSound()
-    );
-
     public TextileLoomBlock(BlockBehaviour.Properties properties) {
-        super(properties.sound(TEXTILE_MACHINE_SOUNDS));
+        super(properties.sound(TextileBlockSounds.MACHINE));
 
         registerDefaultState(
             stateDefinition

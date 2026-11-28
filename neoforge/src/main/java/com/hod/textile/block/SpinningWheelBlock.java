@@ -2,13 +2,15 @@ package com.hod.textile.block;
 
 import com.hod.textile.block.entity.SpinningWheelBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +25,7 @@ public final class SpinningWheelBlock extends Block implements EntityBlock {
         BlockStateProperties.HORIZONTAL_FACING;
 
     public SpinningWheelBlock(BlockBehaviour.Properties properties) {
-        super(properties.sound(SoundType.WOOD));
+        super(properties.sound(TextileBlockSounds.MACHINE));
 
         registerDefaultState(
             stateDefinition
@@ -49,6 +51,24 @@ public final class SpinningWheelBlock extends Block implements EntityBlock {
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    public InteractionResult useWithoutItem(
+        BlockState state,
+        Level level,
+        BlockPos pos,
+        Player player,
+        net.minecraft.world.phys.BlockHitResult hit
+    ) {
+        if (
+            !level.isClientSide &&
+            level.getBlockEntity(pos) instanceof SpinningWheelBlockEntity wheel
+        ) {
+            wheel.setWorking(!wheel.isWorking());
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
