@@ -8,8 +8,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -57,7 +57,42 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
     public SpinningWheelBlockEntity(BlockPos pos, BlockState state) {
         super(TextileBlockEntities.SPINNING_WHEEL.get(), pos, state);
 
-        inventory.addListener(container -> setChanged());
+        inventory.addListener(container -> {
+            setChanged();
+
+            // Inventory synchronization must not change client-side state.
+            if (level == null || level.isClientSide) {
+                return;
+            }
+
+            ItemStack input = inventory.getItem(0);
+
+            // Cancel processing if the wool is removed.
+            if (input.isEmpty() || !input.is(ItemTags.WOOL)) {
+                progress = 0;
+
+                if (working) {
+                    setWorking(false);
+                }
+            }
+        });
+    }
+
+    private void onInventoryChanged() {
+        setChanged();
+
+        ItemStack input = inventory.getItem(0);
+
+        // Removing the wool before completion cancels the current progress.
+        if (input.isEmpty() || !input.is(ItemTags.WOOL)) {
+            if (progress != 0) {
+                progress = 0;
+            }
+
+            if (working) {
+                setWorking(false);
+            }
+        }
     }
 
     public boolean isWorking() {
@@ -104,8 +139,8 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
             return;
         }
 
-        var input = wheel.inventory.getItem(0);
-        var output = wheel.inventory.getItem(1);
+        ItemStack input = wheel.inventory.getItem(0);
+        ItemStack output = wheel.inventory.getItem(1);
 
         if (input.isEmpty() || !input.is(ItemTags.WOOL)) {
             wheel.progress = 0;
@@ -114,6 +149,8 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
             return;
         }
 
+        // Do not advance or consume wool unless the output can accept
+        // the complete thread result.
         if (!wheel.canAcceptOutput(output)) {
             wheel.setWorking(false);
             return;
@@ -122,22 +159,21 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         wheel.progress++;
 
         if (wheel.progress >= MAX_PROGRESS) {
-            input.shrink(1);
-
+            // Prepare the output first.
             if (output.isEmpty()) {
                 wheel.inventory.setItem(
                     1,
-                    new net.minecraft.world.item.ItemStack(
-                        TextileItems.THREAD.get(),
-                        THREAD_PER_WOOL
-                    )
+                    new ItemStack(TextileItems.THREAD.get(), THREAD_PER_WOOL)
                 );
             } else {
                 output.grow(THREAD_PER_WOOL);
                 wheel.inventory.setItem(1, output);
             }
 
+            // Consume the wool only after the output has been added.
+            input.shrink(1);
             wheel.inventory.setItem(0, input);
+
             wheel.progress = 0;
 
             if (input.isEmpty()) {
@@ -148,7 +184,7 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         wheel.setChanged();
     }
 
-    private boolean canAcceptOutput(net.minecraft.world.item.ItemStack output) {
+    private boolean canAcceptOutput(ItemStack output) {
         if (output.isEmpty()) {
             return true;
         }
