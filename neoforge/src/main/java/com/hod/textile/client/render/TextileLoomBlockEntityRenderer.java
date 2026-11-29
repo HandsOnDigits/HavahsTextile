@@ -103,17 +103,19 @@ public final class TextileLoomBlockEntityRenderer
 
         poseStack.pushPose();
 
-        // Move the model origin to the center of the block.
-        poseStack.translate(0.5, 0.0, 0.5);
+        try {
+            // Move the model origin to the center of the block.
+            poseStack.translate(0.5, 0.0, 0.5);
 
-        // Rotate around the block center.
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
+            // Rotate around the block center.
+            poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
 
-        // Align the model with the block floor and center.
-        poseStack.translate(0.0, FLOOR_OFFSET, DEPTH_OFFSET);
+            // Align the model with the block floor and center.
+            poseStack.translate(0.0, FLOOR_OFFSET, DEPTH_OFFSET);
 
-        model.render(poseStack, bufferSource, packedLight, packedOverlay);
-
-        poseStack.popPose();
+            model.render(poseStack, bufferSource, packedLight, packedOverlay);
+        } finally {
+            poseStack.popPose();
+        }
     }
 }

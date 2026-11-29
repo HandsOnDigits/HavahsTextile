@@ -2,8 +2,8 @@ package com.hod.textile.block;
 
 import com.hod.textile.block.entity.TextileLoomBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -23,13 +23,22 @@ public final class TextileLoomBlock extends Block implements EntityBlock {
         BlockStateProperties.HORIZONTAL_FACING;
 
     public TextileLoomBlock(BlockBehaviour.Properties properties) {
-        super(properties.sound(TextileBlockSounds.MACHINE));
+        super(properties.sound(TextileBlockSounds.MACHINE).noOcclusion());
 
         registerDefaultState(
             stateDefinition
                 .any()
                 .setValue(FACING, net.minecraft.core.Direction.NORTH)
         );
+    }
+
+    @Override
+    public int getLightBlock(
+        BlockState state,
+        BlockGetter level,
+        BlockPos pos
+    ) {
+        return 0;
     }
 
     @Override

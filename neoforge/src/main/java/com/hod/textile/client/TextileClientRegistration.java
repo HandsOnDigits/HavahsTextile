@@ -19,11 +19,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-@EventBusSubscriber(
-    modid = HavahsTextile.MOD_ID,
-    bus = EventBusSubscriber.Bus.MOD,
-    value = Dist.CLIENT
-)
+@EventBusSubscriber(modid = HavahsTextile.MOD_ID, value = Dist.CLIENT)
 public final class TextileClientRegistration {
 
     private TextileClientRegistration() {}

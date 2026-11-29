@@ -10,6 +10,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -32,11 +33,20 @@ public final class SpinningWheelBlock extends Block implements EntityBlock {
         BlockStateProperties.HORIZONTAL_FACING;
 
     public SpinningWheelBlock(BlockBehaviour.Properties properties) {
-        super(properties.sound(TextileBlockSounds.MACHINE));
+        super(properties.sound(TextileBlockSounds.MACHINE).noOcclusion());
 
         registerDefaultState(
             stateDefinition.any().setValue(FACING, Direction.NORTH)
         );
+    }
+
+    @Override
+    public int getLightBlock(
+        BlockState state,
+        BlockGetter level,
+        BlockPos pos
+    ) {
+        return 0;
     }
 
     @Override
