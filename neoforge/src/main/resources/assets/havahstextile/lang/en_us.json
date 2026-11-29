@@ -6,5 +6,6 @@
   "item.havahstextile.needle": "Needle",
   "itemGroup.havahstextile": "Havah's Textile",
   "block.havahstextile.textile_loom": "Textile Loom",
-  "block.havahstextile.spinning_wheel": "Spinning Wheel"
+  "block.havahstextile.spinning_wheel": "Spinning Wheel",
+  "container.havahstextile.spinning_wheel": "Spinning Wheel"
 }

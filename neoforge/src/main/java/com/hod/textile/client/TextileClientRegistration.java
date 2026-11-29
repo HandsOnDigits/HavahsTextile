@@ -8,12 +8,15 @@ import com.hod.textile.client.render.SpinningWheelItemExtensions;
 import com.hod.textile.client.render.SpinningWheelRenderManager;
 import com.hod.textile.client.render.TextileLoomBlockEntityRenderer;
 import com.hod.textile.client.render.TextileLoomItemExtensions;
+import com.hod.textile.client.screen.SpinningWheelScreen;
+import com.hod.textile.menu.TextileMenus;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(
@@ -52,6 +55,14 @@ public final class TextileClientRegistration {
         event.registerItem(
             new SpinningWheelItemExtensions(),
             TextileBlocks.SPINNING_WHEEL_ITEM.get()
+        );
+    }
+
+    @SubscribeEvent
+    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(
+            TextileMenus.SPINNING_WHEEL.get(),
+            SpinningWheelScreen::new
         );
     }
 

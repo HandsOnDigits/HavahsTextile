@@ -1,9 +1,14 @@
 package com.hod.textile.block;
 
 import com.hod.textile.block.entity.SpinningWheelBlockEntity;
+import com.hod.textile.menu.SpinningWheelMenu;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -12,6 +17,8 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -28,9 +35,7 @@ public final class SpinningWheelBlock extends Block implements EntityBlock {
         super(properties.sound(TextileBlockSounds.MACHINE));
 
         registerDefaultState(
-            stateDefinition
-                .any()
-                .setValue(FACING, net.minecraft.core.Direction.NORTH)
+            stateDefinition.any().setValue(FACING, Direction.NORTH)
         );
     }
 
@@ -61,14 +66,32 @@ public final class SpinningWheelBlock extends Block implements EntityBlock {
         Player player,
         net.minecraft.world.phys.BlockHitResult hit
     ) {
-        if (
-            !level.isClientSide &&
-            level.getBlockEntity(pos) instanceof SpinningWheelBlockEntity wheel
-        ) {
-            wheel.setWorking(!wheel.isWorking());
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
         }
 
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (
+            level.getBlockEntity(pos) instanceof SpinningWheelBlockEntity wheel
+        ) {
+            player.openMenu(
+                new SimpleMenuProvider(
+                    (containerId, playerInventory, menuPlayer) ->
+                        new SpinningWheelMenu(
+                            containerId,
+                            playerInventory,
+                            wheel.getInventory(),
+                            ContainerLevelAccess.create(level, pos),
+                            wheel.getContainerData()
+                        ),
+                    Component.translatable(
+                        "container.havahstextile.spinning_wheel"
+                    )
+                ),
+                pos
+            );
+        }
+
+        return InteractionResult.CONSUME;
     }
 
     @Override
@@ -80,6 +103,24 @@ public final class SpinningWheelBlock extends Block implements EntityBlock {
     @Nullable
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new SpinningWheelBlockEntity(pos, state);
+    }
+
+    @Override
+    @Nullable
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+        Level level,
+        BlockState state,
+        BlockEntityType<T> blockEntityType
+    ) {
+        if (
+            level.isClientSide ||
+            blockEntityType != TextileBlockEntities.SPINNING_WHEEL.get()
+        ) {
+            return null;
+        }
+
+        return (BlockEntityTicker<T>) (BlockEntityTicker<SpinningWheelBlockEntity>) SpinningWheelBlockEntity::serverTick;
     }
 
     @Override
