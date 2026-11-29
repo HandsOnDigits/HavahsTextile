@@ -14,6 +14,7 @@ public final class SpinningWheelRenderState implements AutoCloseable {
     private final BlockbenchModelInstance model;
 
     private boolean working;
+    private boolean animationStarted;
 
     private SpinningWheelLoopSound loopSound;
 
@@ -53,10 +54,16 @@ public final class SpinningWheelRenderState implements AutoCloseable {
         working = newWorkingState;
 
         if (working) {
-            model.playAnimationByName("Spin");
+            if (animationStarted) {
+                model.resumeAnimation();
+            } else {
+                model.playAnimationByName("Spin");
+                animationStarted = true;
+            }
+
             startSound();
         } else {
-            model.stopAnimation();
+            model.pauseAnimation();
             stopSound();
         }
     }
