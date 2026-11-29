@@ -100,7 +100,7 @@ public final class SpinningWheelScreen
         );
 
         // Visible progress-bar background.
-        graphics.fill(x + 78, y + 38, x + 112, y + 46, 0xFF292929);
+        graphics.fill(x + 78, y + 37, x + 112, y + 47, 0xFF292929);
 
         // Progress fill.
         if (progressWidth > 0) {

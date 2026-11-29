@@ -44,7 +44,7 @@ public final class SpinningWheelMenu extends AbstractContainerMenu {
 
         // Wool input.
         addSlot(
-            new Slot(machineInventory, INPUT_SLOT, 56, 17) {
+            new Slot(machineInventory, INPUT_SLOT, 57, 36) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return stack.is(ItemTags.WOOL);
@@ -54,7 +54,7 @@ public final class SpinningWheelMenu extends AbstractContainerMenu {
 
         // Thread output.
         addSlot(
-            new Slot(machineInventory, OUTPUT_SLOT, 116, 35) {
+            new Slot(machineInventory, OUTPUT_SLOT, 118, 36) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
