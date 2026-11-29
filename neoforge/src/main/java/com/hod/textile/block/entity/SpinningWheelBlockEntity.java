@@ -118,15 +118,6 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
 
         this.working = working;
         setChanged();
-
-        if (level != null && !level.isClientSide) {
-            level.sendBlockUpdated(
-                worldPosition,
-                getBlockState(),
-                getBlockState(),
-                3
-            );
-        }
     }
 
     public static void serverTick(
@@ -159,24 +150,24 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         wheel.progress++;
 
         if (wheel.progress >= MAX_PROGRESS) {
-            // Prepare the output first.
+            // Add the complete output first.
             if (output.isEmpty()) {
                 wheel.inventory.setItem(
                     1,
                     new ItemStack(TextileItems.THREAD.get(), THREAD_PER_WOOL)
                 );
             } else {
-                output.grow(THREAD_PER_WOOL);
-                wheel.inventory.setItem(1, output);
+                ItemStack updatedOutput = output.copy();
+                updatedOutput.grow(THREAD_PER_WOOL);
+                wheel.inventory.setItem(1, updatedOutput);
             }
 
-            // Consume the wool only after the output has been added.
-            input.shrink(1);
-            wheel.inventory.setItem(0, input);
+            // Remove one wool through the container.
+            wheel.inventory.removeItem(0, 1);
 
             wheel.progress = 0;
 
-            if (input.isEmpty()) {
+            if (wheel.inventory.getItem(0).isEmpty()) {
                 wheel.setWorking(false);
             }
         }
@@ -228,8 +219,11 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = super.getUpdateTag(registries);
+        CompoundTag tag = new CompoundTag();
+
         tag.putBoolean(WORKING_TAG, working);
+        tag.putInt(PROGRESS_TAG, progress);
+
         return tag;
     }
 
@@ -238,8 +232,11 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         CompoundTag tag,
         HolderLookup.Provider registries
     ) {
-        super.handleUpdateTag(tag, registries);
         working = tag.getBoolean(WORKING_TAG);
+        progress = Math.max(
+            0,
+            Math.min(tag.getInt(PROGRESS_TAG), MAX_PROGRESS)
+        );
     }
 
     @Override
