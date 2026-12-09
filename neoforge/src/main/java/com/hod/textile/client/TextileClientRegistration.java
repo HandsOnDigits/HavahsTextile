@@ -8,7 +8,9 @@ import com.hod.textile.client.render.SpinningWheelItemExtensions;
 import com.hod.textile.client.render.SpinningWheelRenderManager;
 import com.hod.textile.client.render.TextileLoomBlockEntityRenderer;
 import com.hod.textile.client.render.TextileLoomItemExtensions;
+import com.hod.textile.client.render.TextileLoomRenderManager;
 import com.hod.textile.client.screen.SpinningWheelScreen;
+import com.hod.textile.client.screen.TextileLoomScreen;
 import com.hod.textile.menu.TextileMenus;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
@@ -60,6 +62,8 @@ public final class TextileClientRegistration {
             TextileMenus.SPINNING_WHEEL.get(),
             SpinningWheelScreen::new
         );
+
+        event.register(TextileMenus.TEXTILE_LOOM.get(), TextileLoomScreen::new);
     }
 
     @SubscribeEvent
@@ -67,8 +71,10 @@ public final class TextileClientRegistration {
         RegisterClientReloadListenersEvent event
     ) {
         event.registerReloadListener(
-            (ResourceManagerReloadListener) resourceManager ->
-                SpinningWheelRenderManager.clear()
+            (ResourceManagerReloadListener) resourceManager -> {
+                SpinningWheelRenderManager.clear();
+                TextileLoomRenderManager.clear();
+            }
         );
     }
 }

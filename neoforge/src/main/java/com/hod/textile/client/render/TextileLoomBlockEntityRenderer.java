@@ -1,79 +1,26 @@
 package com.hod.textile.client.render;
 
 import com.hod.blockbench.common.render.BlockbenchModelInstance;
-import com.hod.blockbench.common.render.texture.ModelTextureManager;
-import com.hod.blockbench.loader.BlockbenchModelLoader;
-import com.hod.textile.HavahsTextile;
 import com.hod.textile.block.TextileLoomBlock;
 import com.hod.textile.block.entity.TextileLoomBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
-import java.io.IOException;
-import java.io.InputStream;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.level.block.state.BlockState;
-import org.slf4j.Logger;
 
 public final class TextileLoomBlockEntityRenderer
     implements BlockEntityRenderer<TextileLoomBlockEntity>
 {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
-
-    private static final ResourceLocation MODEL_LOCATION =
-        ResourceLocation.fromNamespaceAndPath(
-            HavahsTextile.MOD_ID,
-            "bbmodels/textile_loom.bbmodel"
-        );
-
     private static final float FLOOR_OFFSET = 1.37602F / 16.0F;
     private static final float DEPTH_OFFSET = 0.33362F / 16.0F;
-
-    private static BlockbenchModelInstance modelInstance;
 
     public TextileLoomBlockEntityRenderer(
         BlockEntityRendererProvider.Context context
     ) {}
-
-    private static BlockbenchModelInstance getModel() {
-        if (modelInstance != null) {
-            return modelInstance;
-        }
-
-        Minecraft minecraft = Minecraft.getInstance();
-
-        try {
-            Resource resource = minecraft
-                .getResourceManager()
-                .getResource(MODEL_LOCATION)
-                .orElseThrow(() ->
-                    new IOException("Missing model: " + MODEL_LOCATION)
-                );
-
-            try (InputStream input = resource.open()) {
-                var model = BlockbenchModelLoader.load(input);
-
-                modelInstance = BlockbenchModelInstance.create(
-                    model,
-                    new ModelTextureManager(minecraft.getTextureManager()),
-                    minecraft.getResourceManager(),
-                    false
-                );
-            }
-
-            return modelInstance;
-        } catch (IOException exception) {
-            LOGGER.error("Failed to load Textile Loom model", exception);
-            return null;
-        }
-    }
 
     @Override
     public void render(
@@ -84,11 +31,15 @@ public final class TextileLoomBlockEntityRenderer
         int packedLight,
         int packedOverlay
     ) {
-        BlockbenchModelInstance model = getModel();
+        TextileLoomRenderState renderState = TextileLoomRenderManager.get(
+            blockEntity
+        );
 
-        if (model == null) {
+        if (renderState == null) {
             return;
         }
+
+        BlockbenchModelInstance model = renderState.model();
 
         BlockState state = blockEntity.getBlockState();
         Direction facing = state.getValue(TextileLoomBlock.FACING);
@@ -104,13 +55,8 @@ public final class TextileLoomBlockEntityRenderer
         poseStack.pushPose();
 
         try {
-            // Move the model origin to the center of the block.
             poseStack.translate(0.5, 0.0, 0.5);
-
-            // Rotate around the block center.
             poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
-
-            // Align the model with the block floor and center.
             poseStack.translate(0.0, FLOOR_OFFSET, DEPTH_OFFSET);
 
             model.render(poseStack, bufferSource, packedLight, packedOverlay);
