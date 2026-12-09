@@ -2,7 +2,7 @@ package com.hod.textile.menu;
 
 import com.hod.textile.block.TextileBlocks;
 import com.hod.textile.block.entity.TextileLoomBlockEntity;
-import com.hod.textile.item.TextileItems;
+import com.hod.textile.item.TextileTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -47,7 +47,7 @@ public final class TextileLoomMenu extends AbstractContainerMenu {
             new Slot(machineInventory, INPUT_SLOT, 57, 36) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return stack.is(TextileItems.THREAD.get());
+                    return stack.is(TextileTags.THREADS);
                 }
             }
         );
@@ -146,7 +146,7 @@ public final class TextileLoomMenu extends AbstractContainerMenu {
             ) {
                 return ItemStack.EMPTY;
             }
-        } else if (stack.is(TextileItems.THREAD.get())) {
+        } else if (stack.is(TextileTags.THREADS)) {
             if (!moveItemStackTo(stack, INPUT_SLOT, INPUT_SLOT + 1, false)) {
                 return ItemStack.EMPTY;
             }

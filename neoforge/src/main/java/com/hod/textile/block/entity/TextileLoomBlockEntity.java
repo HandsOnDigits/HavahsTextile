@@ -2,6 +2,7 @@ package com.hod.textile.block.entity;
 
 import com.hod.textile.block.TextileBlockEntities;
 import com.hod.textile.item.TextileItems;
+import com.hod.textile.item.TextileTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -65,8 +66,7 @@ public final class TextileLoomBlockEntity extends BlockEntity {
 
             ItemStack input = inventory.getItem(0);
 
-            // Cancel processing if the thread is removed.
-            if (input.isEmpty() || !input.is(TextileItems.THREAD.get())) {
+            if (input.isEmpty() || !input.is(TextileTags.THREADS)) {
                 progress = 0;
 
                 if (working) {
@@ -114,21 +114,18 @@ public final class TextileLoomBlockEntity extends BlockEntity {
         ItemStack input = loom.inventory.getItem(0);
         ItemStack output = loom.inventory.getItem(1);
 
-        if (input.isEmpty() || !input.is(TextileItems.THREAD.get())) {
+        if (input.isEmpty() || !input.is(TextileTags.THREADS)) {
             loom.progress = 0;
             loom.setWorking(false);
             loom.setChanged();
             return;
         }
 
-        // Require 8 thread for one fabric.
         if (input.getCount() < THREAD_PER_FABRIC) {
             loom.setWorking(false);
             return;
         }
 
-        // Do not advance or consume thread unless the output
-        // can accept one complete fabric.
         if (!loom.canAcceptOutput(output)) {
             loom.setWorking(false);
             return;
@@ -137,7 +134,6 @@ public final class TextileLoomBlockEntity extends BlockEntity {
         loom.progress++;
 
         if (loom.progress >= MAX_PROGRESS) {
-            // Insert the complete output first.
             if (output.isEmpty()) {
                 loom.inventory.setItem(
                     1,
@@ -149,7 +145,6 @@ public final class TextileLoomBlockEntity extends BlockEntity {
                 loom.inventory.setItem(1, updatedOutput);
             }
 
-            // Consume 8 thread.
             loom.inventory.removeItem(0, THREAD_PER_FABRIC);
 
             loom.progress = 0;

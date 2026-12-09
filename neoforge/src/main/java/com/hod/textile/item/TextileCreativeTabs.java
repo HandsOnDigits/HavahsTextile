@@ -25,11 +25,28 @@ public final class TextileCreativeTabs {
             .title(Component.translatable("itemGroup.havahstextile"))
             .icon(() -> new ItemStack(TextileItems.FABRIC.get()))
             .displayItems((parameters, output) -> {
-                output.accept(TextileItems.THREAD.get());
+                output.accept(TextileItems.WHITE_THREAD.get());
+                output.accept(TextileItems.ORANGE_THREAD.get());
+                output.accept(TextileItems.MAGENTA_THREAD.get());
+                output.accept(TextileItems.LIGHT_BLUE_THREAD.get());
+                output.accept(TextileItems.YELLOW_THREAD.get());
+                output.accept(TextileItems.LIME_THREAD.get());
+                output.accept(TextileItems.PINK_THREAD.get());
+                output.accept(TextileItems.GRAY_THREAD.get());
+                output.accept(TextileItems.LIGHT_GRAY_THREAD.get());
+                output.accept(TextileItems.CYAN_THREAD.get());
+                output.accept(TextileItems.PURPLE_THREAD.get());
+                output.accept(TextileItems.BLUE_THREAD.get());
+                output.accept(TextileItems.BROWN_THREAD.get());
+                output.accept(TextileItems.GREEN_THREAD.get());
+                output.accept(TextileItems.RED_THREAD.get());
+                output.accept(TextileItems.BLACK_THREAD.get());
+
                 output.accept(TextileItems.SPOOL.get());
                 output.accept(TextileItems.SEWING_THREAD.get());
                 output.accept(TextileItems.FABRIC.get());
                 output.accept(TextileItems.NEEDLE.get());
+
                 output.accept(TextileBlocks.TEXTILE_LOOM_ITEM);
                 output.accept(TextileBlocks.SPINNING_WHEEL_ITEM);
             })

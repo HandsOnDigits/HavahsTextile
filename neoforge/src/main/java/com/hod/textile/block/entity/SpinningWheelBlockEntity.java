@@ -6,10 +6,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -60,15 +61,13 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         inventory.addListener(container -> {
             setChanged();
 
-            // Inventory synchronization must not change client-side state.
             if (level == null || level.isClientSide) {
                 return;
             }
 
             ItemStack input = inventory.getItem(0);
 
-            // Cancel processing if the wool is removed.
-            if (input.isEmpty() || !input.is(ItemTags.WOOL)) {
+            if (input.isEmpty() || getThreadForWool(input) == null) {
                 progress = 0;
 
                 if (working) {
@@ -76,23 +75,6 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
                 }
             }
         });
-    }
-
-    private void onInventoryChanged() {
-        setChanged();
-
-        ItemStack input = inventory.getItem(0);
-
-        // Removing the wool before completion cancels the current progress.
-        if (input.isEmpty() || !input.is(ItemTags.WOOL)) {
-            if (progress != 0) {
-                progress = 0;
-            }
-
-            if (working) {
-                setWorking(false);
-            }
-        }
     }
 
     public boolean isWorking() {
@@ -120,6 +102,62 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    /**
+     * Gets the matching thread item for a wool colour.
+     */
+    private static Item getThreadForWool(ItemStack wool) {
+        if (wool.is(Items.WHITE_WOOL)) {
+            return TextileItems.WHITE_THREAD.get();
+        }
+        if (wool.is(Items.ORANGE_WOOL)) {
+            return TextileItems.ORANGE_THREAD.get();
+        }
+        if (wool.is(Items.MAGENTA_WOOL)) {
+            return TextileItems.MAGENTA_THREAD.get();
+        }
+        if (wool.is(Items.LIGHT_BLUE_WOOL)) {
+            return TextileItems.LIGHT_BLUE_THREAD.get();
+        }
+        if (wool.is(Items.YELLOW_WOOL)) {
+            return TextileItems.YELLOW_THREAD.get();
+        }
+        if (wool.is(Items.LIME_WOOL)) {
+            return TextileItems.LIME_THREAD.get();
+        }
+        if (wool.is(Items.PINK_WOOL)) {
+            return TextileItems.PINK_THREAD.get();
+        }
+        if (wool.is(Items.GRAY_WOOL)) {
+            return TextileItems.GRAY_THREAD.get();
+        }
+        if (wool.is(Items.LIGHT_GRAY_WOOL)) {
+            return TextileItems.LIGHT_GRAY_THREAD.get();
+        }
+        if (wool.is(Items.CYAN_WOOL)) {
+            return TextileItems.CYAN_THREAD.get();
+        }
+        if (wool.is(Items.PURPLE_WOOL)) {
+            return TextileItems.PURPLE_THREAD.get();
+        }
+        if (wool.is(Items.BLUE_WOOL)) {
+            return TextileItems.BLUE_THREAD.get();
+        }
+        if (wool.is(Items.BROWN_WOOL)) {
+            return TextileItems.BROWN_THREAD.get();
+        }
+        if (wool.is(Items.GREEN_WOOL)) {
+            return TextileItems.GREEN_THREAD.get();
+        }
+        if (wool.is(Items.RED_WOOL)) {
+            return TextileItems.RED_THREAD.get();
+        }
+        if (wool.is(Items.BLACK_WOOL)) {
+            return TextileItems.BLACK_THREAD.get();
+        }
+
+        return null;
+    }
+
     public static void serverTick(
         Level level,
         BlockPos pos,
@@ -133,16 +171,23 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         ItemStack input = wheel.inventory.getItem(0);
         ItemStack output = wheel.inventory.getItem(1);
 
-        if (input.isEmpty() || !input.is(ItemTags.WOOL)) {
+        if (input.isEmpty()) {
             wheel.progress = 0;
             wheel.setWorking(false);
             wheel.setChanged();
             return;
         }
 
-        // Do not advance or consume wool unless the output can accept
-        // the complete thread result.
-        if (!wheel.canAcceptOutput(output)) {
+        Item threadItem = getThreadForWool(input);
+
+        if (threadItem == null) {
+            wheel.progress = 0;
+            wheel.setWorking(false);
+            wheel.setChanged();
+            return;
+        }
+
+        if (!wheel.canAcceptOutput(output, threadItem)) {
             wheel.setWorking(false);
             return;
         }
@@ -150,11 +195,10 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         wheel.progress++;
 
         if (wheel.progress >= MAX_PROGRESS) {
-            // Add the complete output first.
             if (output.isEmpty()) {
                 wheel.inventory.setItem(
                     1,
-                    new ItemStack(TextileItems.THREAD.get(), THREAD_PER_WOOL)
+                    new ItemStack(threadItem, THREAD_PER_WOOL)
                 );
             } else {
                 ItemStack updatedOutput = output.copy();
@@ -162,7 +206,6 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
                 wheel.inventory.setItem(1, updatedOutput);
             }
 
-            // Remove one wool through the container.
             wheel.inventory.removeItem(0, 1);
 
             wheel.progress = 0;
@@ -175,13 +218,13 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         wheel.setChanged();
     }
 
-    private boolean canAcceptOutput(ItemStack output) {
+    private boolean canAcceptOutput(ItemStack output, Item threadItem) {
         if (output.isEmpty()) {
             return true;
         }
 
         return (
-            output.is(TextileItems.THREAD.get()) &&
+            output.is(threadItem) &&
             output.getCount() + THREAD_PER_WOOL <= output.getMaxStackSize()
         );
     }

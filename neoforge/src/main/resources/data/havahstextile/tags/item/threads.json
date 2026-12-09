@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "havahstextile:white_thread",
+    "havahstextile:orange_thread",
+    "havahstextile:magenta_thread",
+    "havahstextile:light_blue_thread",
+    "havahstextile:yellow_thread",
+    "havahstextile:lime_thread",
+    "havahstextile:pink_thread",
+    "havahstextile:gray_thread",
+    "havahstextile:light_gray_thread",
+    "havahstextile:cyan_thread",
+    "havahstextile:purple_thread",
+    "havahstextile:blue_thread",
+    "havahstextile:brown_thread",
+    "havahstextile:green_thread",
+    "havahstextile:red_thread",
+    "havahstextile:black_thread"
+  ]
+}
