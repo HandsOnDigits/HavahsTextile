@@ -1,24 +1,31 @@
-modLoader="javafml"
-loaderVersion="[4,)"
-license="GNU LGPL 3.0"
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GNU LGPL 3.0"
 
 [[mods]]
-modId="havahstextile"
-version="0.0.0"
-displayName="Havah's Textile"
-authors=""
-description=''''''
+modId = "havahstextile"
+version = "0.0.0"
+displayName = "Havah's Textile"
+authors = ""
+description = ''''''
 
 [[dependencies.havahstextile]]
-modId="neoforge"
-type="required"
-versionRange="[21,)"
-ordering="NONE"
-side="BOTH"
+modId = "neoforge"
+type = "required"
+versionRange = "[21,)"
+ordering = "NONE"
+side = "BOTH"
 
 [[dependencies.havahstextile]]
-modId="blockbenchmodellib"
-type="required"
-versionRange="[0.1.0,)"
-ordering="AFTER"
-side="BOTH"
+modId = "blockbenchmodellib"
+type = "required"
+versionRange = "[0.1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.havahstextile]]
+modId = "jei"
+type = "optional"
+versionRange = "[19.21,)"
+ordering = "AFTER"
+side = "CLIENT"

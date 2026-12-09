@@ -68,6 +68,10 @@ neoForge {
 
 repositories {
     mavenLocal()
+
+    maven {
+        url = "https://maven.blamejared.com"
+    }
 }
 
 dependencies {
@@ -75,6 +79,10 @@ dependencies {
     additionalRuntimeClasspath project(':common')
 
     implementation("com.hod:blockbench-model-lib-neoforge:0.1.0")
+
+    // Optional JEI integration
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.21.0.247"
+    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.21.0.247"
 }
 
 var generateModMetadata = tasks.register(
