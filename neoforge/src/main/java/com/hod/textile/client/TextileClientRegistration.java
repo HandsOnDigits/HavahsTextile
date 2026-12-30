@@ -134,5 +134,35 @@ public final class TextileClientRegistration {
             TextileItems.RED_FABRIC.get(),
             TextileItems.BLACK_FABRIC.get()
         );
+
+        event.register(
+            (stack, tintIndex) -> {
+                if (tintIndex != 1) {
+                    return 0xFFFFFFFF;
+                }
+
+                return TextileThreadColors.getSewingThreadColor(stack)
+                    .map(TextileColors::toArgb)
+                    .orElse(0xFFFFFFFF);
+            },
+
+            // Coloured sewing thread
+            TextileItems.WHITE_SEWING_THREAD.get(),
+            TextileItems.ORANGE_SEWING_THREAD.get(),
+            TextileItems.MAGENTA_SEWING_THREAD.get(),
+            TextileItems.LIGHT_BLUE_SEWING_THREAD.get(),
+            TextileItems.YELLOW_SEWING_THREAD.get(),
+            TextileItems.LIME_SEWING_THREAD.get(),
+            TextileItems.PINK_SEWING_THREAD.get(),
+            TextileItems.GRAY_SEWING_THREAD.get(),
+            TextileItems.LIGHT_GRAY_SEWING_THREAD.get(),
+            TextileItems.CYAN_SEWING_THREAD.get(),
+            TextileItems.PURPLE_SEWING_THREAD.get(),
+            TextileItems.BLUE_SEWING_THREAD.get(),
+            TextileItems.BROWN_SEWING_THREAD.get(),
+            TextileItems.GREEN_SEWING_THREAD.get(),
+            TextileItems.RED_SEWING_THREAD.get(),
+            TextileItems.BLACK_SEWING_THREAD.get()
+        );
     }
 }

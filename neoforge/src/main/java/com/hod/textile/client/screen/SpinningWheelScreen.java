@@ -45,7 +45,7 @@ public final class SpinningWheelScreen
                     );
                 }
             })
-                .bounds(leftPos + 52, topPos + 56, 48, 16)
+                .bounds(leftPos + 64, topPos + 57, 48, 16)
                 .build()
         );
     }
@@ -82,12 +82,13 @@ public final class SpinningWheelScreen
         // Draw the complete crafting table GUI background.
         graphics.blit(INVENTORY_TEXTURE, x, y, 0, 0, 176, 166, 256, 256);
 
-        // Lighter machine background, keeping the decorative border visible.
+        // Lighter machine background.
         graphics.fill(x + 5, y + 5, x + 171, y + 78, 0xFF777777);
 
-        // Custom machine slots.
-        drawSlot(graphics, x + 56, y + 35);
-        drawSlot(graphics, x + 116, y + 35);
+        // Three machine slots.
+        drawSlot(graphics, x + 38, y + 35);
+        drawSlot(graphics, x + 78, y + 35);
+        drawSlot(graphics, x + 118, y + 35);
 
         // Processing progress.
         int progressWidth = Math.max(
@@ -99,16 +100,14 @@ public final class SpinningWheelScreen
             )
         );
 
-        // Visible progress-bar background.
-        graphics.fill(x + 78, y + 37, x + 112, y + 47, 0xFF292929);
+        graphics.fill(x + 71, y + 59, x + 105, y + 69, 0xFF292929);
 
-        // Progress fill.
         if (progressWidth > 0) {
             graphics.fill(
-                x + 79,
-                y + 39,
-                x + 79 + progressWidth,
-                y + 45,
+                x + 72,
+                y + 61,
+                x + 72 + progressWidth,
+                y + 67,
                 0xFFB88A42
             );
         }
@@ -126,16 +125,24 @@ public final class SpinningWheelScreen
 
         graphics.drawString(
             font,
-            Component.literal("Wool"),
-            56,
+            Component.literal("Input"),
+            34,
             24,
             0xFFE0E0E0
         );
 
         graphics.drawString(
             font,
-            Component.literal("Thread"),
-            116,
+            Component.literal("Spool"),
+            76,
+            24,
+            0xFFE0E0E0
+        );
+
+        graphics.drawString(
+            font,
+            Component.literal("Output"),
+            114,
             24,
             0xFFE0E0E0
         );

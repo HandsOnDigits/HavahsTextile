@@ -2,6 +2,8 @@ package com.hod.textile.menu;
 
 import com.hod.textile.block.TextileBlocks;
 import com.hod.textile.block.entity.SpinningWheelBlockEntity;
+import com.hod.textile.item.TextileItems;
+import com.hod.textile.item.TextileThreadColors;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,14 +17,15 @@ import net.minecraft.world.item.ItemStack;
 public final class SpinningWheelMenu extends AbstractContainerMenu {
 
     private static final int INPUT_SLOT = 0;
-    private static final int OUTPUT_SLOT = 1;
+    private static final int SPOOL_SLOT = 1;
+    private static final int OUTPUT_SLOT = 2;
 
-    private static final int MACHINE_SLOT_COUNT = 2;
+    private static final int MACHINE_SLOT_COUNT = 3;
 
-    private static final int PLAYER_INVENTORY_START = 2;
-    private static final int PLAYER_INVENTORY_END = 29;
-    private static final int HOTBAR_START = 29;
-    private static final int HOTBAR_END = 38;
+    private static final int PLAYER_INVENTORY_START = 3;
+    private static final int PLAYER_INVENTORY_END = 30;
+    private static final int HOTBAR_START = 30;
+    private static final int HOTBAR_END = 39;
 
     private final ContainerLevelAccess access;
     private final ContainerData data;
@@ -42,19 +45,32 @@ public final class SpinningWheelMenu extends AbstractContainerMenu {
         this.access = access;
         this.data = data;
 
-        // Wool input.
+        // Wool or coloured thread input.
         addSlot(
-            new Slot(machineInventory, INPUT_SLOT, 57, 36) {
+            new Slot(machineInventory, INPUT_SLOT, 39, 36) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return stack.is(ItemTags.WOOL);
+                    return (
+                        stack.is(ItemTags.WOOL) ||
+                        TextileThreadColors.getSewingThread(stack).isPresent()
+                    );
                 }
             }
         );
 
-        // Thread output.
+        // Spool input.
         addSlot(
-            new Slot(machineInventory, OUTPUT_SLOT, 118, 36) {
+            new Slot(machineInventory, SPOOL_SLOT, 79, 36) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return stack.is(TextileItems.SPOOL.get());
+                }
+            }
+        );
+
+        // Thread / sewing thread output.
+        addSlot(
+            new Slot(machineInventory, OUTPUT_SLOT, 119, 36) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -147,23 +163,32 @@ public final class SpinningWheelMenu extends AbstractContainerMenu {
             ) {
                 return ItemStack.EMPTY;
             }
-        } else if (stack.is(ItemTags.WOOL)) {
+        } else if (
+            stack.is(ItemTags.WOOL) ||
+            TextileThreadColors.getSewingThread(stack).isPresent()
+        ) {
             if (!moveItemStackTo(stack, INPUT_SLOT, INPUT_SLOT + 1, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (stack.is(TextileItems.SPOOL.get())) {
+            if (!moveItemStackTo(stack, SPOOL_SLOT, SPOOL_SLOT + 1, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (index < HOTBAR_START) {
             if (!moveItemStackTo(stack, HOTBAR_START, HOTBAR_END, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (
-            !moveItemStackTo(
-                stack,
-                PLAYER_INVENTORY_START,
-                PLAYER_INVENTORY_END,
-                false
-            )
-        ) {
-            return ItemStack.EMPTY;
+        } else {
+            if (
+                !moveItemStackTo(
+                    stack,
+                    PLAYER_INVENTORY_START,
+                    PLAYER_INVENTORY_END,
+                    false
+                )
+            ) {
+                return ItemStack.EMPTY;
+            }
         }
 
         if (stack.isEmpty()) {

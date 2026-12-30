@@ -2,6 +2,7 @@ package com.hod.textile.block.entity;
 
 import com.hod.textile.block.TextileBlockEntities;
 import com.hod.textile.item.TextileItems;
+import com.hod.textile.item.TextileThreadColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -19,6 +20,11 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
 
     public static final int MAX_PROGRESS = 200;
     public static final int THREAD_PER_WOOL = 4;
+    public static final int THREAD_PER_SEWING_THREAD = 8;
+
+    public static final int INPUT_SLOT = 0;
+    public static final int SPOOL_SLOT = 1;
+    public static final int OUTPUT_SLOT = 2;
 
     private static final String WORKING_TAG = "Working";
     private static final String PROGRESS_TAG = "Progress";
@@ -27,7 +33,7 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
     private boolean working;
     private int progress;
 
-    private final SimpleContainer inventory = new SimpleContainer(2);
+    private final SimpleContainer inventory = new SimpleContainer(3);
 
     private final ContainerData containerData = new ContainerData() {
         @Override
@@ -65,9 +71,7 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
                 return;
             }
 
-            ItemStack input = inventory.getItem(0);
-
-            if (input.isEmpty() || getThreadForWool(input) == null) {
+            if (!hasValidRecipe()) {
                 progress = 0;
 
                 if (working) {
@@ -98,13 +102,33 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
             return;
         }
 
+        if (working && !hasValidRecipe()) {
+            return;
+        }
+
         this.working = working;
         setChanged();
     }
 
-    /**
-     * Gets the matching thread item for a wool colour.
-     */
+    private boolean hasValidRecipe() {
+        ItemStack input = inventory.getItem(INPUT_SLOT);
+        ItemStack spool = inventory.getItem(SPOOL_SLOT);
+
+        if (input.isEmpty()) {
+            return false;
+        }
+
+        if (getThreadForWool(input) != null) {
+            return true;
+        }
+
+        return (
+            TextileThreadColors.getSewingThread(input).isPresent() &&
+            spool.is(TextileItems.SPOOL.get()) &&
+            input.getCount() >= THREAD_PER_SEWING_THREAD
+        );
+    }
+
     private static Item getThreadForWool(ItemStack wool) {
         if (wool.is(Items.WHITE_WOOL)) {
             return TextileItems.WHITE_THREAD.get();
@@ -168,26 +192,42 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
             return;
         }
 
-        ItemStack input = wheel.inventory.getItem(0);
-        ItemStack output = wheel.inventory.getItem(1);
+        ItemStack input = wheel.inventory.getItem(INPUT_SLOT);
+        ItemStack spool = wheel.inventory.getItem(SPOOL_SLOT);
+        ItemStack output = wheel.inventory.getItem(OUTPUT_SLOT);
 
-        if (input.isEmpty()) {
+        Item woolThread = getThreadForWool(input);
+
+        Item sewingThread = TextileThreadColors.getSewingThread(input).orElse(
+            null
+        );
+
+        boolean sewingMode = sewingThread != null;
+
+        Item result;
+        int inputCount;
+        int outputCount;
+
+        if (woolThread != null) {
+            result = woolThread;
+            inputCount = 1;
+            outputCount = THREAD_PER_WOOL;
+        } else if (
+            sewingMode &&
+            spool.is(TextileItems.SPOOL.get()) &&
+            input.getCount() >= THREAD_PER_SEWING_THREAD
+        ) {
+            result = sewingThread;
+            inputCount = THREAD_PER_SEWING_THREAD;
+            outputCount = 1;
+        } else {
             wheel.progress = 0;
             wheel.setWorking(false);
             wheel.setChanged();
             return;
         }
 
-        Item threadItem = getThreadForWool(input);
-
-        if (threadItem == null) {
-            wheel.progress = 0;
-            wheel.setWorking(false);
-            wheel.setChanged();
-            return;
-        }
-
-        if (!wheel.canAcceptOutput(output, threadItem)) {
+        if (!wheel.canAcceptOutput(output, result, outputCount)) {
             wheel.setWorking(false);
             return;
         }
@@ -197,20 +237,24 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         if (wheel.progress >= MAX_PROGRESS) {
             if (output.isEmpty()) {
                 wheel.inventory.setItem(
-                    1,
-                    new ItemStack(threadItem, THREAD_PER_WOOL)
+                    OUTPUT_SLOT,
+                    new ItemStack(result, outputCount)
                 );
             } else {
                 ItemStack updatedOutput = output.copy();
-                updatedOutput.grow(THREAD_PER_WOOL);
-                wheel.inventory.setItem(1, updatedOutput);
+                updatedOutput.grow(outputCount);
+                wheel.inventory.setItem(OUTPUT_SLOT, updatedOutput);
             }
 
-            wheel.inventory.removeItem(0, 1);
+            wheel.inventory.removeItem(INPUT_SLOT, inputCount);
+
+            if (sewingMode) {
+                wheel.inventory.removeItem(SPOOL_SLOT, 1);
+            }
 
             wheel.progress = 0;
 
-            if (wheel.inventory.getItem(0).isEmpty()) {
+            if (!wheel.hasValidRecipe()) {
                 wheel.setWorking(false);
             }
         }
@@ -218,14 +262,14 @@ public final class SpinningWheelBlockEntity extends BlockEntity {
         wheel.setChanged();
     }
 
-    private boolean canAcceptOutput(ItemStack output, Item threadItem) {
+    private boolean canAcceptOutput(ItemStack output, Item result, int count) {
         if (output.isEmpty()) {
-            return true;
+            return count <= result.getDefaultMaxStackSize();
         }
 
         return (
-            output.is(threadItem) &&
-            output.getCount() + THREAD_PER_WOOL <= output.getMaxStackSize()
+            output.is(result) &&
+            output.getCount() + count <= output.getMaxStackSize()
         );
     }
 

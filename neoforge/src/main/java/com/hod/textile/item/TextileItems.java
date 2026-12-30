@@ -44,6 +44,40 @@ public final class TextileItems {
     public static final DeferredItem<Item> BLACK_THREAD =
         ITEMS.registerSimpleItem("black_thread");
 
+    // Coloured sewing thread
+    public static final DeferredItem<Item> WHITE_SEWING_THREAD =
+        ITEMS.registerSimpleItem("white_sewing_thread");
+    public static final DeferredItem<Item> ORANGE_SEWING_THREAD =
+        ITEMS.registerSimpleItem("orange_sewing_thread");
+    public static final DeferredItem<Item> MAGENTA_SEWING_THREAD =
+        ITEMS.registerSimpleItem("magenta_sewing_thread");
+    public static final DeferredItem<Item> LIGHT_BLUE_SEWING_THREAD =
+        ITEMS.registerSimpleItem("light_blue_sewing_thread");
+    public static final DeferredItem<Item> YELLOW_SEWING_THREAD =
+        ITEMS.registerSimpleItem("yellow_sewing_thread");
+    public static final DeferredItem<Item> LIME_SEWING_THREAD =
+        ITEMS.registerSimpleItem("lime_sewing_thread");
+    public static final DeferredItem<Item> PINK_SEWING_THREAD =
+        ITEMS.registerSimpleItem("pink_sewing_thread");
+    public static final DeferredItem<Item> GRAY_SEWING_THREAD =
+        ITEMS.registerSimpleItem("gray_sewing_thread");
+    public static final DeferredItem<Item> LIGHT_GRAY_SEWING_THREAD =
+        ITEMS.registerSimpleItem("light_gray_sewing_thread");
+    public static final DeferredItem<Item> CYAN_SEWING_THREAD =
+        ITEMS.registerSimpleItem("cyan_sewing_thread");
+    public static final DeferredItem<Item> PURPLE_SEWING_THREAD =
+        ITEMS.registerSimpleItem("purple_sewing_thread");
+    public static final DeferredItem<Item> BLUE_SEWING_THREAD =
+        ITEMS.registerSimpleItem("blue_sewing_thread");
+    public static final DeferredItem<Item> BROWN_SEWING_THREAD =
+        ITEMS.registerSimpleItem("brown_sewing_thread");
+    public static final DeferredItem<Item> GREEN_SEWING_THREAD =
+        ITEMS.registerSimpleItem("green_sewing_thread");
+    public static final DeferredItem<Item> RED_SEWING_THREAD =
+        ITEMS.registerSimpleItem("red_sewing_thread");
+    public static final DeferredItem<Item> BLACK_SEWING_THREAD =
+        ITEMS.registerSimpleItem("black_sewing_thread");
+
     // Coloured fabric
     public static final DeferredItem<Item> WHITE_FABRIC =
         ITEMS.registerSimpleItem("white_fabric");

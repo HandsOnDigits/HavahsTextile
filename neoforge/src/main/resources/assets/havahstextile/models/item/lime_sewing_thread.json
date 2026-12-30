@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "havahstextile:item/spool",
+    "layer1": "havahstextile:item/sewing_thread"
+  }
+}
