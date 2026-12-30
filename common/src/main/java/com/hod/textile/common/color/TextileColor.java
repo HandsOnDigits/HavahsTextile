@@ -3,7 +3,6 @@ package com.hod.textile.common.color;
 import java.util.Objects;
 
 public record TextileColor(String name, int rgb) {
-
     public TextileColor {
         Objects.requireNonNull(name, "name");
 

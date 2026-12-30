@@ -143,8 +143,99 @@ public final class TextileJeiPlugin implements IModPlugin {
             TEXTILE_LOOM,
             List.of(
                 new TextileLoomJeiRecipe(
-                    Ingredient.of(TextileTags.THREADS),
-                    new ItemStack(TextileItems.FABRIC.get(), 1),
+                    Ingredient.of(TextileTags.WHITE_THREAD),
+                    8,
+                    new ItemStack(TextileItems.WHITE_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.ORANGE_THREAD),
+                    8,
+                    new ItemStack(TextileItems.ORANGE_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.MAGENTA_THREAD),
+                    8,
+                    new ItemStack(TextileItems.MAGENTA_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.LIGHT_BLUE_THREAD),
+                    8,
+                    new ItemStack(TextileItems.LIGHT_BLUE_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.YELLOW_THREAD),
+                    8,
+                    new ItemStack(TextileItems.YELLOW_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.LIME_THREAD),
+                    8,
+                    new ItemStack(TextileItems.LIME_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.PINK_THREAD),
+                    8,
+                    new ItemStack(TextileItems.PINK_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.GRAY_THREAD),
+                    8,
+                    new ItemStack(TextileItems.GRAY_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.LIGHT_GRAY_THREAD),
+                    8,
+                    new ItemStack(TextileItems.LIGHT_GRAY_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.CYAN_THREAD),
+                    8,
+                    new ItemStack(TextileItems.CYAN_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.PURPLE_THREAD),
+                    8,
+                    new ItemStack(TextileItems.PURPLE_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.BLUE_THREAD),
+                    8,
+                    new ItemStack(TextileItems.BLUE_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.BROWN_THREAD),
+                    8,
+                    new ItemStack(TextileItems.BROWN_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.GREEN_THREAD),
+                    8,
+                    new ItemStack(TextileItems.GREEN_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.RED_THREAD),
+                    8,
+                    new ItemStack(TextileItems.RED_FABRIC.get(), 1),
+                    200
+                ),
+                new TextileLoomJeiRecipe(
+                    Ingredient.of(TextileTags.BLACK_THREAD),
+                    8,
+                    new ItemStack(TextileItems.BLACK_FABRIC.get(), 1),
                     200
                 )
             )

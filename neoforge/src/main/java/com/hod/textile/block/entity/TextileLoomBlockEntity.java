@@ -1,14 +1,16 @@
 package com.hod.textile.block.entity;
 
 import com.hod.textile.block.TextileBlockEntities;
-import com.hod.textile.item.TextileItems;
 import com.hod.textile.item.TextileTags;
+import com.hod.textile.item.TextileThreadColors;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -126,7 +128,7 @@ public final class TextileLoomBlockEntity extends BlockEntity {
             return;
         }
 
-        if (!loom.canAcceptOutput(output)) {
+        if (!loom.canAcceptOutput(input, output)) {
             loom.setWorking(false);
             return;
         }
@@ -134,11 +136,12 @@ public final class TextileLoomBlockEntity extends BlockEntity {
         loom.progress++;
 
         if (loom.progress >= MAX_PROGRESS) {
+            Item fabricItem = TextileThreadColors.getFabric(
+                input
+            ).orElseThrow();
+
             if (output.isEmpty()) {
-                loom.inventory.setItem(
-                    1,
-                    new ItemStack(TextileItems.FABRIC.get(), 1)
-                );
+                loom.inventory.setItem(1, new ItemStack(fabricItem));
             } else {
                 ItemStack updatedOutput = output.copy();
                 updatedOutput.grow(1);
@@ -157,14 +160,20 @@ public final class TextileLoomBlockEntity extends BlockEntity {
         loom.setChanged();
     }
 
-    private boolean canAcceptOutput(ItemStack output) {
+    private boolean canAcceptOutput(ItemStack input, ItemStack output) {
+        Optional<Item> fabricItem = TextileThreadColors.getFabric(input);
+
+        if (fabricItem.isEmpty()) {
+            return false;
+        }
+
         if (output.isEmpty()) {
             return true;
         }
 
         return (
-            output.is(TextileItems.FABRIC.get()) &&
-            output.getCount() + 1 <= output.getMaxStackSize()
+            output.is(fabricItem.get()) &&
+            output.getCount() < output.getMaxStackSize()
         );
     }
 

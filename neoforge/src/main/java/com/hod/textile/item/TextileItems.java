@@ -44,6 +44,40 @@ public final class TextileItems {
     public static final DeferredItem<Item> BLACK_THREAD =
         ITEMS.registerSimpleItem("black_thread");
 
+    // Coloured fabric
+    public static final DeferredItem<Item> WHITE_FABRIC =
+        ITEMS.registerSimpleItem("white_fabric");
+    public static final DeferredItem<Item> ORANGE_FABRIC =
+        ITEMS.registerSimpleItem("orange_fabric");
+    public static final DeferredItem<Item> MAGENTA_FABRIC =
+        ITEMS.registerSimpleItem("magenta_fabric");
+    public static final DeferredItem<Item> LIGHT_BLUE_FABRIC =
+        ITEMS.registerSimpleItem("light_blue_fabric");
+    public static final DeferredItem<Item> YELLOW_FABRIC =
+        ITEMS.registerSimpleItem("yellow_fabric");
+    public static final DeferredItem<Item> LIME_FABRIC =
+        ITEMS.registerSimpleItem("lime_fabric");
+    public static final DeferredItem<Item> PINK_FABRIC =
+        ITEMS.registerSimpleItem("pink_fabric");
+    public static final DeferredItem<Item> GRAY_FABRIC =
+        ITEMS.registerSimpleItem("gray_fabric");
+    public static final DeferredItem<Item> LIGHT_GRAY_FABRIC =
+        ITEMS.registerSimpleItem("light_gray_fabric");
+    public static final DeferredItem<Item> CYAN_FABRIC =
+        ITEMS.registerSimpleItem("cyan_fabric");
+    public static final DeferredItem<Item> PURPLE_FABRIC =
+        ITEMS.registerSimpleItem("purple_fabric");
+    public static final DeferredItem<Item> BLUE_FABRIC =
+        ITEMS.registerSimpleItem("blue_fabric");
+    public static final DeferredItem<Item> BROWN_FABRIC =
+        ITEMS.registerSimpleItem("brown_fabric");
+    public static final DeferredItem<Item> GREEN_FABRIC =
+        ITEMS.registerSimpleItem("green_fabric");
+    public static final DeferredItem<Item> RED_FABRIC =
+        ITEMS.registerSimpleItem("red_fabric");
+    public static final DeferredItem<Item> BLACK_FABRIC =
+        ITEMS.registerSimpleItem("black_fabric");
+
     public static final DeferredItem<Item> SPOOL = ITEMS.registerSimpleItem(
         "spool",
         new Item.Properties().stacksTo(16)
@@ -51,10 +85,6 @@ public final class TextileItems {
 
     public static final DeferredItem<Item> SEWING_THREAD =
         ITEMS.registerSimpleItem("sewing_thread");
-
-    public static final DeferredItem<Item> FABRIC = ITEMS.registerSimpleItem(
-        "fabric"
-    );
 
     public static final DeferredItem<Item> NEEDLE = ITEMS.registerSimpleItem(
         "needle",

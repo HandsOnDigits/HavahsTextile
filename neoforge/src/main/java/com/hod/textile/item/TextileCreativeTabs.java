@@ -23,8 +23,9 @@ public final class TextileCreativeTabs {
     > TEXTILE = CREATIVE_TABS.register("textile", () ->
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.havahstextile"))
-            .icon(() -> new ItemStack(TextileItems.FABRIC.get()))
+            .icon(() -> new ItemStack(TextileItems.WHITE_FABRIC.get()))
             .displayItems((parameters, output) -> {
+                // Coloured thread
                 output.accept(TextileItems.WHITE_THREAD.get());
                 output.accept(TextileItems.ORANGE_THREAD.get());
                 output.accept(TextileItems.MAGENTA_THREAD.get());
@@ -42,11 +43,30 @@ public final class TextileCreativeTabs {
                 output.accept(TextileItems.RED_THREAD.get());
                 output.accept(TextileItems.BLACK_THREAD.get());
 
+                // Coloured fabric
+                output.accept(TextileItems.WHITE_FABRIC.get());
+                output.accept(TextileItems.ORANGE_FABRIC.get());
+                output.accept(TextileItems.MAGENTA_FABRIC.get());
+                output.accept(TextileItems.LIGHT_BLUE_FABRIC.get());
+                output.accept(TextileItems.YELLOW_FABRIC.get());
+                output.accept(TextileItems.LIME_FABRIC.get());
+                output.accept(TextileItems.PINK_FABRIC.get());
+                output.accept(TextileItems.GRAY_FABRIC.get());
+                output.accept(TextileItems.LIGHT_GRAY_FABRIC.get());
+                output.accept(TextileItems.CYAN_FABRIC.get());
+                output.accept(TextileItems.PURPLE_FABRIC.get());
+                output.accept(TextileItems.BLUE_FABRIC.get());
+                output.accept(TextileItems.BROWN_FABRIC.get());
+                output.accept(TextileItems.GREEN_FABRIC.get());
+                output.accept(TextileItems.RED_FABRIC.get());
+                output.accept(TextileItems.BLACK_FABRIC.get());
+
+                // Other items
                 output.accept(TextileItems.SPOOL.get());
                 output.accept(TextileItems.SEWING_THREAD.get());
-                output.accept(TextileItems.FABRIC.get());
                 output.accept(TextileItems.NEEDLE.get());
 
+                // Machines
                 output.accept(TextileBlocks.TEXTILE_LOOM_ITEM);
                 output.accept(TextileBlocks.SPINNING_WHEEL_ITEM);
             })

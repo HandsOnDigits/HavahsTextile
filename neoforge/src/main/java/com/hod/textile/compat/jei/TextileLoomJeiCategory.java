@@ -10,6 +10,7 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 public final class TextileLoomJeiCategory
     extends AbstractRecipeCategory<TextileLoomJeiRecipe>
@@ -39,7 +40,15 @@ public final class TextileLoomJeiCategory
         builder
             .addInputSlot(1, 12)
             .setStandardSlotBackground()
-            .addIngredients(recipe.input());
+            .addItemStacks(
+                java.util.Arrays.stream(recipe.input().getItems())
+                    .map(stack -> {
+                        ItemStack input = stack.copy();
+                        input.setCount(recipe.inputCount());
+                        return input;
+                    })
+                    .toList()
+            );
 
         builder
             .addOutputSlot(79, 12)

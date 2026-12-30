@@ -1,0 +1,21 @@
+﻿{
+  "replace": false,
+  "values": [
+    "#havahstextile:fabrics/white",
+    "#havahstextile:fabrics/orange",
+    "#havahstextile:fabrics/magenta",
+    "#havahstextile:fabrics/light_blue",
+    "#havahstextile:fabrics/yellow",
+    "#havahstextile:fabrics/lime",
+    "#havahstextile:fabrics/pink",
+    "#havahstextile:fabrics/gray",
+    "#havahstextile:fabrics/light_gray",
+    "#havahstextile:fabrics/cyan",
+    "#havahstextile:fabrics/purple",
+    "#havahstextile:fabrics/blue",
+    "#havahstextile:fabrics/brown",
+    "#havahstextile:fabrics/green",
+    "#havahstextile:fabrics/red",
+    "#havahstextile:fabrics/black"
+  ]
+}
