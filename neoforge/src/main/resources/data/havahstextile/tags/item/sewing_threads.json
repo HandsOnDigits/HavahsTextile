@@ -1,0 +1,21 @@
+﻿{
+  "replace": false,
+  "values": [
+    "#havahstextile:sewing_threads/white",
+    "#havahstextile:sewing_threads/orange",
+    "#havahstextile:sewing_threads/magenta",
+    "#havahstextile:sewing_threads/light_blue",
+    "#havahstextile:sewing_threads/yellow",
+    "#havahstextile:sewing_threads/lime",
+    "#havahstextile:sewing_threads/pink",
+    "#havahstextile:sewing_threads/gray",
+    "#havahstextile:sewing_threads/light_gray",
+    "#havahstextile:sewing_threads/cyan",
+    "#havahstextile:sewing_threads/purple",
+    "#havahstextile:sewing_threads/blue",
+    "#havahstextile:sewing_threads/brown",
+    "#havahstextile:sewing_threads/green",
+    "#havahstextile:sewing_threads/red",
+    "#havahstextile:sewing_threads/black"
+  ]
+}

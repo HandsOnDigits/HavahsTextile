@@ -43,6 +43,24 @@ public final class TextileCreativeTabs {
                 output.accept(TextileItems.RED_THREAD.get());
                 output.accept(TextileItems.BLACK_THREAD.get());
 
+                // Coloured sewing thread
+                output.accept(TextileItems.WHITE_SEWING_THREAD.get());
+                output.accept(TextileItems.ORANGE_SEWING_THREAD.get());
+                output.accept(TextileItems.MAGENTA_SEWING_THREAD.get());
+                output.accept(TextileItems.LIGHT_BLUE_SEWING_THREAD.get());
+                output.accept(TextileItems.YELLOW_SEWING_THREAD.get());
+                output.accept(TextileItems.LIME_SEWING_THREAD.get());
+                output.accept(TextileItems.PINK_SEWING_THREAD.get());
+                output.accept(TextileItems.GRAY_SEWING_THREAD.get());
+                output.accept(TextileItems.LIGHT_GRAY_SEWING_THREAD.get());
+                output.accept(TextileItems.CYAN_SEWING_THREAD.get());
+                output.accept(TextileItems.PURPLE_SEWING_THREAD.get());
+                output.accept(TextileItems.BLUE_SEWING_THREAD.get());
+                output.accept(TextileItems.BROWN_SEWING_THREAD.get());
+                output.accept(TextileItems.GREEN_SEWING_THREAD.get());
+                output.accept(TextileItems.RED_SEWING_THREAD.get());
+                output.accept(TextileItems.BLACK_SEWING_THREAD.get());
+
                 // Coloured fabric
                 output.accept(TextileItems.WHITE_FABRIC.get());
                 output.accept(TextileItems.ORANGE_FABRIC.get());
@@ -63,7 +81,6 @@ public final class TextileCreativeTabs {
 
                 // Other items
                 output.accept(TextileItems.SPOOL.get());
-                output.accept(TextileItems.SEWING_THREAD.get());
                 output.accept(TextileItems.NEEDLE.get());
 
                 // Machines

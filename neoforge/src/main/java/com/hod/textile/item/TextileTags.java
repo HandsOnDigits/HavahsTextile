@@ -33,6 +33,59 @@ public final class TextileTags {
     public static final TagKey<Item> RED_THREAD = create("threads/red");
     public static final TagKey<Item> BLACK_THREAD = create("threads/black");
 
+    // All sewing threads
+    public static final TagKey<Item> SEWING_THREADS = create("sewing_threads");
+
+    // Coloured sewing threads
+    public static final TagKey<Item> WHITE_SEWING_THREAD = create(
+        "sewing_threads/white"
+    );
+    public static final TagKey<Item> ORANGE_SEWING_THREAD = create(
+        "sewing_threads/orange"
+    );
+    public static final TagKey<Item> MAGENTA_SEWING_THREAD = create(
+        "sewing_threads/magenta"
+    );
+    public static final TagKey<Item> LIGHT_BLUE_SEWING_THREAD = create(
+        "sewing_threads/light_blue"
+    );
+    public static final TagKey<Item> YELLOW_SEWING_THREAD = create(
+        "sewing_threads/yellow"
+    );
+    public static final TagKey<Item> LIME_SEWING_THREAD = create(
+        "sewing_threads/lime"
+    );
+    public static final TagKey<Item> PINK_SEWING_THREAD = create(
+        "sewing_threads/pink"
+    );
+    public static final TagKey<Item> GRAY_SEWING_THREAD = create(
+        "sewing_threads/gray"
+    );
+    public static final TagKey<Item> LIGHT_GRAY_SEWING_THREAD = create(
+        "sewing_threads/light_gray"
+    );
+    public static final TagKey<Item> CYAN_SEWING_THREAD = create(
+        "sewing_threads/cyan"
+    );
+    public static final TagKey<Item> PURPLE_SEWING_THREAD = create(
+        "sewing_threads/purple"
+    );
+    public static final TagKey<Item> BLUE_SEWING_THREAD = create(
+        "sewing_threads/blue"
+    );
+    public static final TagKey<Item> BROWN_SEWING_THREAD = create(
+        "sewing_threads/brown"
+    );
+    public static final TagKey<Item> GREEN_SEWING_THREAD = create(
+        "sewing_threads/green"
+    );
+    public static final TagKey<Item> RED_SEWING_THREAD = create(
+        "sewing_threads/red"
+    );
+    public static final TagKey<Item> BLACK_SEWING_THREAD = create(
+        "sewing_threads/black"
+    );
+
     // All fabrics
     public static final TagKey<Item> FABRICS = create("fabrics");
 
